@@ -213,6 +213,10 @@ pub fn RadioInputGroup(
     /// Additional Tailwind classes for each option's text `<span>`
     #[prop(into, optional)]
     option_text_class: MaybeProp<String>,
+
+    /// `id` attribute to make each group's field id unique, in case they share with other groups.
+    #[prop(into, optional)]
+    id_attr: String,
 ) -> impl IntoView {
     let fieldset_class_val = move || {
         tw_merge!(
@@ -280,7 +284,7 @@ pub fn RadioInputGroup(
                                     label=option.label.clone()
                                     required=required
                                     is_selected=Signal::derive(is_selected)
-                                    id_attr=option_value.clone()
+                                    id_attr=format!("{id_attr}-{opt_val}", opt_val = option_value.clone())
                                     class=Signal::derive(option_label_class_val)
                                     box_class=Signal::derive(input_class_val)
                                     label_text_class=Signal::derive(option_text_class_val)
