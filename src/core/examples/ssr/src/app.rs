@@ -21,6 +21,9 @@ use detaxine_ui::components::feedback::progress::{
 };
 use detaxine_ui::components::feedback::spinner::Spinner;
 use detaxine_ui::components::feedback::spinner::SpinnerSize;
+use detaxine_ui::components::feedback::toaster::{
+    ToasterPosition, ToasterProvider, toast, toast_success,
+};
 use detaxine_ui::components::forms::checkbox::{CheckboxGroup, CheckboxInputField, CheckboxOption};
 use detaxine_ui::components::forms::datepicker::DatePicker;
 use detaxine_ui::components::forms::input::{CustomFileInput, InputField, InputFieldType};
@@ -64,13 +67,15 @@ pub fn App() -> impl IntoView {
         <Stylesheet id="leptos" href="/pkg/ssr_check.css"/>
         <Title text="detaxine-ui SSR check"/>
         <div id="modal-root"></div>
-        <Router>
-            <main>
-                <Routes fallback=|| "Page not found.".into_view()>
-                    <Route path=StaticSegment("") view=Showcase/>
-                </Routes>
-            </main>
-        </Router>
+        <ToasterProvider position=ToasterPosition::BottomRight>
+            <Router>
+                <main>
+                    <Routes fallback=|| "Page not found.".into_view()>
+                        <Route path=StaticSegment("") view=Showcase/>
+                    </Routes>
+                </main>
+            </Router>
+        </ToasterProvider>
     }
 }
 
@@ -104,6 +109,7 @@ fn Showcase() -> impl IntoView {
     let richtext_ref: NodeRef<Div> = NodeRef::new();
     let number_input_ref: NodeRef<Div> = NodeRef::new();
     let pin_input_ref: NodeRef<Div> = NodeRef::new();
+    let toaster_ref: NodeRef<Div> = NodeRef::new();
 
     let drawer_open = RwSignal::new(false);
 
@@ -913,6 +919,19 @@ fn Showcase() -> impl IntoView {
                             </div>
 
                         </div>
+                    </Section>
+
+                    <Section section_ref=toaster_ref label="Toaster">
+                        <BasicButton on:click=move |_| { toast_success("Saved!"); }>
+                                "Save"
+                        </BasicButton>
+                        <BasicButton
+                            on:click=move |_| {
+                                toast("Background job started");
+                            }
+                        >
+                                "Start job"
+                        </BasicButton>
                     </Section>
                 </main>
             </div>

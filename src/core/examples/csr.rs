@@ -14,6 +14,9 @@ use detaxine_ui::components::feedback::progress::{
 };
 use detaxine_ui::components::feedback::spinner::Spinner;
 use detaxine_ui::components::feedback::spinner::SpinnerSize;
+use detaxine_ui::components::feedback::toaster::{
+    ToasterPosition, ToasterProvider, toast, toast_success,
+};
 use detaxine_ui::components::feedback::tooltip::Tooltip;
 use detaxine_ui::components::forms::checkbox::{CheckboxGroup, CheckboxInputField, CheckboxOption};
 use detaxine_ui::components::forms::datepicker::DatePicker;
@@ -66,6 +69,7 @@ pub fn App() -> impl IntoView {
     let number_input_ref: NodeRef<Div> = NodeRef::new();
     let pin_input_ref: NodeRef<Div> = NodeRef::new();
     let tooltip_ref: NodeRef<Div> = NodeRef::new();
+    let toaster_ref: NodeRef<Div> = NodeRef::new();
 
     let drawer_open = RwSignal::new(false);
 
@@ -890,6 +894,19 @@ pub fn App() -> impl IntoView {
 
                         </div>
                     </Section>
+
+                    <Section section_ref=toaster_ref label="Toaster">
+                        <BasicButton on:click=move |_| { toast_success("Saved!"); }>
+                                "Save"
+                        </BasicButton>
+                        <BasicButton
+                            on:click=move |_| {
+                                toast("Background job started");
+                            }
+                        >
+                                "Start job"
+                        </BasicButton>
+                    </Section>
                 </main>
             </div>
         </div>
@@ -933,7 +950,9 @@ fn main() {
         view! {
             <Stylesheet id="leptos" href="/style/output.css"/>
             <Router>
-                <App />
+                <ToasterProvider position=ToasterPosition::BottomRight>
+                    <App />
+                </ToasterProvider>
             </Router>
         }
     })
