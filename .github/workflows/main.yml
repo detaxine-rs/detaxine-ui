@@ -95,8 +95,7 @@ jobs:
     needs: [next_version]
     runs-on: blacksmith-4vcpu-ubuntu-2404
     outputs:
-      should_publish_core: ${{ steps.confirm_changes.outputs.SHOULD_PUBLISH_CORE }}
-      should_publish_cli: ${{ steps.confirm_changes.outputs.SHOULD_PUBLISH_CLI }}
+      should_publish: ${{ steps.confirm_changes.outputs.SHOULD_PUBLISH }}
 
     permissions:
       id-token: write # required to use OIDC authentication
@@ -126,18 +125,14 @@ jobs:
           # Check if the modified files include this path
           if echo "${{ steps.file_changes.outputs.changed_files }}" | grep -qE "${{ env.CORE_SOURCE_CODE_PATH }}|${{ env.CORE_CARGO_TOML_PATH }}|${{ env.README_PATH }}"; then
             echo "triggering_path is ${{ env.CORE_SOURCE_CODE_PATH }}"
-            echo "SHOULD_PUBLISH_CORE=true" >> "$GITHUB_OUTPUT"
+            echo "SHOULD_PUBLISH=true" >> "$GITHUB_OUTPUT"
             cat "$GITHUB_OUTPUT"
-          else
-            echo "SHOULD_PUBLISH_CORE=false" >> "$GITHUB_OUTPUT"
           fi
 
           if echo "${{ steps.file_changes.outputs.changed_files }}" | grep -qE "${{ env.CLI_SOURCE_CODE_PATH }}"; then
             echo "triggering_path is ${{ env.CLI_SOURCE_CODE_PATH }}"
-            echo "SHOULD_PUBLISH_CLI=true" >> "$GITHUB_OUTPUT"
+            echo "SHOULD_PUBLISH=true" >> "$GITHUB_OUTPUT"
             cat "$GITHUB_OUTPUT"
-          else
-            echo "SHOULD_PUBLISH_CLI=false" >> "$GITHUB_OUTPUT"
           fi
 
           exit 0
@@ -145,7 +140,7 @@ jobs:
   tests:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     needs: [check_source_code_changes]
-    if: ${{ needs.check_source_code_changes.outputs.should_publish_core == 'true' }}
+    if: ${{ needs.check_source_code_changes.outputs.should_publish == 'true' }}
     steps:
       - uses: useblacksmith/checkout@v1
       - name: install toolchain
@@ -165,7 +160,7 @@ jobs:
     needs: [tests, check_source_code_changes]
     if: |
       always() &&
-      (needs.tests.result != 'failure' && needs.check_source_code_changes.outputs.should_publish_core == 'true')
+      (needs.tests.result != 'failure' && needs.check_source_code_changes.outputs.should_publish == 'true')
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: useblacksmith/checkout@v1
@@ -186,7 +181,7 @@ jobs:
     needs: [tests, check_source_code_changes]
     if: |
       always() &&
-      (needs.tests.result != 'failure' && needs.check_source_code_changes.outputs.should_publish_cli == 'true')
+      (needs.tests.result != 'failure' && needs.check_source_code_changes.outputs.should_publish == 'true')
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: useblacksmith/checkout@v1
