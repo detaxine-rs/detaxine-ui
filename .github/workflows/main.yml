@@ -139,8 +139,8 @@ jobs:
 
   tests:
     runs-on: blacksmith-4vcpu-ubuntu-2404
-    needs: [check_source_code_changes]
-    if: ${{ needs.check_source_code_changes.outputs.should_publish == 'true' }}
+    needs: [check_source_code_changes, next_version]
+    if: ${{ needs.check_source_code_changes.outputs.should_publish == 'true' && needs.next_version.result != 'failure' }}
     steps:
       - uses: useblacksmith/checkout@v1
         with:
@@ -168,6 +168,8 @@ jobs:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: useblacksmith/checkout@v1
+        with:
+          ref: ${{ needs.next_version.outputs.sha }}
       - name: install toolchain
         uses: actions-rs/toolchain@v1
         with:
