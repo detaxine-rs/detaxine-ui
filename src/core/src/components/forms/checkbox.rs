@@ -123,6 +123,9 @@ pub fn CheckboxInputField(
     /// Extra Tailwind classes for the custom checkbox "box" (the visible square).
     #[prop(into, optional)]
     box_class: MaybeProp<String>,
+    /// Disables the checkbox
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let root_class = move || {
         tw_merge!(
@@ -169,6 +172,7 @@ pub fn CheckboxInputField(
                     id=id_attr.clone()
                     required=required
                     prop:checked=move || checked.get()
+                    disabled=disabled
                 />
                 <span class=box_class_val aria-hidden="true">
                     <svg
@@ -283,6 +287,9 @@ pub fn CheckboxGroup(
     /// **Deprecated**: this will be removed in a future version. For now, it will be ignored.
     #[prop(into, optional)]
     option_text_class: MaybeProp<String>,
+    /// Disables the checkboxes
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let fieldset_class_val = move || {
         tw_merge!(
@@ -354,6 +361,7 @@ pub fn CheckboxGroup(
                             label=option.label.clone()
                             label_wrapper_class=Signal::derive(option_label_class_val)
                             label_class=Signal::derive(option_text_class_val)
+                            disabled=disabled
                         />
                     }
                 })

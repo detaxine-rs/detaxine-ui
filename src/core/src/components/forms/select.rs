@@ -120,6 +120,10 @@ pub fn SelectInput(
     /// Extra Tailwind classes for the error message `<p>`.
     #[prop(into, optional)]
     error_class: MaybeProp<String>,
+
+    /// Disables the select input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let (display_error, _set_display_error) = signal(false);
 
@@ -172,6 +176,7 @@ pub fn SelectInput(
                 prop:value=move || initial_value.get()
                 id=id_attr.clone()
                 required=required
+                disabled=disabled
             >
                 {
                     if placeholder.is_empty() {
@@ -292,6 +297,10 @@ pub fn CustomSelectInput(
     /// `NodeRef<Select>` for the hidden native `<select>`, useful for programmatic access.
     #[prop(optional)]
     input_node_ref: NodeRef<Select>,
+
+    /// Disables the select input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let (open, set_open) = signal(false);
     let (query, set_query) = signal(String::new());
@@ -443,6 +452,11 @@ pub fn CustomSelectInput(
     let control_class_val = move || {
         tw_merge!(
             "relative rounded-[5px] px-3 py-2 cursor-pointer flex items-center flex-wrap gap-2 min-h-[40px] border border-mid-gray leading-tight focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent flex-grow",
+            if disabled.get().unwrap_or_default() {
+                "opacity-50 cursor-not-allowed"
+            } else {
+                ""
+            },
             control_class.get().unwrap_or_default()
         )
     };
@@ -503,6 +517,7 @@ pub fn CustomSelectInput(
                         class="sr-only"
                         tabindex="-1"
                         aria-hidden="true"
+                        disabled=disabled
                     >
                         {(!multiple).then(|| view! {
                             <option value="" prop:selected=Signal::derive(move || value.get().is_empty())>
@@ -528,7 +543,13 @@ pub fn CustomSelectInput(
             <div
                 node_ref=trigger_ref
                 class=control_class_val
-                on:click=move |_| open_dropdown.run(())
+                on:click=move |_| {
+                    if disabled.get().unwrap_or_default() {
+                        return;
+                    }
+
+                    open_dropdown.run(());
+                }
             >
                 {move || {
                     let selected = value.get();
