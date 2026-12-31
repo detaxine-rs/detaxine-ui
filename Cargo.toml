@@ -4,7 +4,7 @@ members = ["src/core", "src/cli"]
 exclude = ["src/cli/my-app"]
 
 [workspace.package]
-version = "0.8.71"
+version = "0.8.72"
 edition = "2024"
 authors = ["Elon Aseneka Idiong'o"]
 license = "MIT OR Apache-2.0"
