@@ -6,7 +6,7 @@
 //!
 //! ## Live Demo
 //!
-//! [https://elonaire.github.io/detaxine-ui/](https://elonaire.github.io/detaxine-ui/)
+//! [https://detaxine-rs.github.io/detaxine-ui/](https://detaxine-rs.github.io/detaxine-ui/)
 //!
 //! ## Installation
 //!
