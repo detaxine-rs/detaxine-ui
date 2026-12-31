@@ -227,6 +227,7 @@ pub fn App() -> impl IntoView {
         ("Custom Number Input", number_input_ref),
         ("Pin Input", pin_input_ref),
         ("Tooltip", tooltip_ref),
+        ("Toaster", toaster_ref),
     ];
 
     view! {

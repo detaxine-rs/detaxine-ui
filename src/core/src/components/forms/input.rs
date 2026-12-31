@@ -158,6 +158,9 @@ pub fn InputField(
     /// Extra Tailwind classes for the password show/hide toggle button.
     #[prop(into, optional)]
     toggle_class: MaybeProp<String>,
+    /// Disables the input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let input_field_type_str = match field_type {
         InputFieldType::Text => "text",
@@ -216,7 +219,7 @@ pub fn InputField(
     };
     let input_class_val = move || {
         tw_merge!(
-            "w-full h-full py-2 px-3 leading-tight flex-grow focus:outline-none",
+            "w-full h-full py-2 px-3 leading-tight flex-grow focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed",
             input_class.get().unwrap_or_default()
         )
     };
@@ -257,7 +260,14 @@ pub fn InputField(
             <div class=field_class_val>
                 {
                     icon.map(|icon_id| view!{
-                        <div class=icon_wrapper_class_val>
+                        <div
+                            class=icon_wrapper_class_val
+                            on:click=move |e| {
+                                if disabled.get().unwrap_or_default() {
+                                    e.stop_propagation();
+                                }
+                            }
+                        >
                             <Icon icon=icon_id width="1rem" height="1rem" />
                         </div>
                     })
@@ -286,6 +296,7 @@ pub fn InputField(
                     on:blur=move |e| onblur.run(e)
                     min=min
                     max=max
+                    disabled=disabled
                 />
                 {move ||
                     {
@@ -389,6 +400,9 @@ pub fn CustomFileInput(
     /// Extra Tailwind classes for the "Choose different file(s)" button.
     #[prop(into, optional)]
     change_button_class: MaybeProp<String>,
+    /// Disables the input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let selected_files = RwSignal::new(Vec::<String>::new());
 
@@ -470,6 +484,7 @@ pub fn CustomFileInput(
                 multiple=multiple
                 accept=accept_c
                 on:change=on_change
+                disabled=disabled
             />
 
             // Upload button — shown when no files selected

@@ -74,6 +74,9 @@ pub fn Textarea(
     /// Extra Tailwind classes for the `<label>`.
     #[prop(into, optional)]
     label_class: MaybeProp<String>,
+    /// Disables the textarea
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let wrapper_class_val = move || tw_merge!("box-border", class.get().unwrap_or_default());
     let label_class_val = move || {
@@ -119,6 +122,7 @@ pub fn Textarea(
                 placeholder=placeholder
                 id=id_attr.clone()
                 required=required
+                disabled=disabled
             >
                 {move || initial_value.get()}
             </textarea>
