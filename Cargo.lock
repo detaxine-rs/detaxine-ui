@@ -642,7 +642,7 @@ dependencies = [
 
 [[package]]
 name = "detaxine-ui"
-version = "0.8.72"
+version = "0.8.73"
 dependencies = [
  "any_spawner",
  "axum",
@@ -669,7 +669,7 @@ dependencies = [
 
 [[package]]
 name = "detaxine-ui-cli"
-version = "0.8.72"
+version = "0.8.73"
 dependencies = [
  "anyhow",
  "clap",
