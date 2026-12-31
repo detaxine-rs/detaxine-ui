@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.74](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.73...v0.8.74) - 2026-12-31
+
+### Added
+
+- add disabled attrs + autosemver
+
 ## [0.8.73](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.72...v0.8.73) - 2026-12-31
 
 ### Added
