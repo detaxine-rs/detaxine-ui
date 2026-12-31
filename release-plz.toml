@@ -7,7 +7,7 @@ git_tag_name = "v{{ version }}"
 changelog_update = true
 dependencies_update = true
 
-# Only the Tauri app is versioned. Add `release = false` for any other crate (e.g. a root frontend crate).
+# Only the cli app is versioned. Add `release = false` for any other crate.
 [[package]]
 name = "detaxine-ui-cli"
 git_tag_name = "v{{ version }}"
