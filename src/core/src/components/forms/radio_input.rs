@@ -95,6 +95,9 @@ pub fn RadioInputField(
     /// Optional `NodeRef<Input>` for direct DOM access.
     #[prop(optional)]
     input_node_ref: NodeRef<Input>,
+    /// Disables the input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     // deprecated & ignored, kept only so existing callers still compile
     let _ = children;
@@ -127,6 +130,7 @@ pub fn RadioInputField(
                 id=id_attr.clone()
                 required=required
                 node_ref=input_node_ref
+                disabled=disabled
             />
             <span class=box_class_val aria-hidden="true">
                 <span class="w-2/3 h-2/3 rounded-full bg-secondary opacity-0 transition-opacity"></span>
@@ -217,6 +221,9 @@ pub fn RadioInputGroup(
     /// `id` attribute to make each group's field id unique, in case they share with other groups.
     #[prop(into, optional)]
     id_attr: String,
+    /// Disables the input
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let fieldset_class_val = move || {
         tw_merge!(
@@ -288,6 +295,7 @@ pub fn RadioInputGroup(
                                     class=Signal::derive(option_label_class_val)
                                     box_class=Signal::derive(input_class_val)
                                     label_text_class=Signal::derive(option_text_class_val)
+                                    disabled=disabled
                                 />
                             }
                         })

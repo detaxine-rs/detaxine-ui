@@ -1,10 +1,9 @@
 [package]
 name = "detaxine-ui"
-version = "0.8.67"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 description = "A UI Library for Leptos"
-license = "MIT OR Apache-2.0"
-license-file = "../../LICENSE-APACHE"
+license.workspace = true
 repository = "https://github.com/detaxine-rs/detaxine-ui"
 homepage = "https://detaxine-rs.github.io/detaxine-ui/"
 documentation = "https://docs.rs/detaxine-ui"

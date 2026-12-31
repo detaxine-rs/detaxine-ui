@@ -2,6 +2,10 @@
 resolver = "2"
 members = ["src/core", "src/cli"]
 exclude = ["src/cli/my-app"]
+version = "0.8.70"
+edition = "2024"
+authors = ["Elon Aseneka Idiong'o"]
+license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
 chrono = "0.4.45"

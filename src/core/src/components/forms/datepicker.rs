@@ -102,6 +102,9 @@ pub fn DatePicker(
     /// Extra Tailwind classes for the `<label>`.
     #[prop(into, optional)]
     label_class: MaybeProp<String>,
+    /// Disables the date picker
+    #[prop(into, optional, default = MaybeProp::derive(move || Some(false)))]
+    disabled: MaybeProp<bool>,
 ) -> impl IntoView {
     let (show_calendar, set_show_calendar) = signal(false);
     let (selected_date, set_selected_date) = signal(None);
@@ -112,6 +115,11 @@ pub fn DatePicker(
     let panel_pos = RwSignal::new(PanelPos::default());
     let z_stack = expect_z_stack();
     let z_index = RwSignal::new(ZONE_NESTED_FLOATING);
+    let backdrop_z = RwSignal::new(ZONE_NESTED_FLOATING);
+
+    let (backdrop, panel) = z_stack.acquire_pair(ZONE_NESTED_FLOATING);
+    backdrop_z.set(backdrop);
+    z_index.set(panel);
 
     let selected_date_value = Memo::new(move |_| {
         selected_date
@@ -248,19 +256,27 @@ pub fn DatePicker(
                     initial_value=selected_date_display_value
                     field_type=InputFieldType::Text
                     id_attr=format!("{id_attr}-display")
-                    onblur=Callback::new(move |_| {
-                        set_show_calendar.set(false);
-                        z_stack.unlock_scroll();
-                    })
+                    // onblur=Callback::new(move |_| {
+                    //     set_show_calendar.set(false);
+                    //     z_stack.unlock_scroll();
+                    // })
                     icon=BsCalendar2Date
                     icon_is_leading=false
                     field_class=field_class
                     label_class=label_class
+                    disabled=disabled
                 />
             </div>
             <Show when=move || show_calendar.get() fallback=|| ()>
                 {move || overlay_root().map(|root| view! {
                     <Portal mount=root>
+                        <div
+                            class="fixed inset-0 bg-transparent"
+                            style=move || format!("z-index: {};", backdrop_z.get())
+                            aria-hidden="true"
+                            on:mousedown=|e: ev::MouseEvent| e.prevent_default()
+                            on:click=move |_| set_show_calendar.set(false)
+                        />
                         <div
                             node_ref=panel_ref
                             on:mousedown=|e: ev::MouseEvent| e.prevent_default()
