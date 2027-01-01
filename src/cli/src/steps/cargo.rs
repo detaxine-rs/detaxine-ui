@@ -2,7 +2,9 @@ use anyhow::{Context, Result};
 use std::fs;
 use toml_edit::DocumentMut;
 
-pub const DETAXINE_UI_VERSION: &str = env!("DETAXINE_UI_VERSION");
+/// The CLI and core are bumped together by release-plz, so the CLI's own
+/// version is the detaxine-ui version that boilerplate should reference.
+pub const DETAXINE_UI_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn bump_detaxine_ui_version(project: &str, version: &str) -> Result<()> {
     let manifest_path = format!("{}/Cargo.toml", project);
