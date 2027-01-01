@@ -9,7 +9,7 @@ pub fn write(project: &str) -> Result<()> {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{project}</title>
     <link data-trunk rel="rust" data-wasm-opt="z" />
-    <link data-trunk rel="tailwind-css" href="/styles/input.css" />
+    <link data-trunk rel="tailwind-css" href="styles/input.css" />
   </head>
   <body>
     <div id="modal-root"></div>
