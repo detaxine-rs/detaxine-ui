@@ -9,14 +9,14 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-leptos = { version = "0.8.20" }
-leptos_router = { version = "0.8.14" }
-leptos_meta = { version = "0.8.6" }
+leptos = { version = "0.8.23" }
+leptos_router = { version = "0.8.17" }
+leptos_meta = { version = "0.8.7" }
 axum = { version = "0.8.9", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
 leptos_axum = { version = "0.8.10", optional = true }
-tokio = { version = "1", features = ["rt-multi-thread"], optional = true }
-wasm-bindgen = { version = "0.2.126", optional = true }
+tokio = { version = "1.55.1", features = ["rt-multi-thread"], optional = true }
+wasm-bindgen = { version = "0.2.132", optional = true }
 
 # detaxine-ui, path dep to your workspace crate. default-features = false so
 # neither csr nor ssr is silently forced — this crate's own `hydrate`/`ssr`
