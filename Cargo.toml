@@ -59,3 +59,4 @@ anyhow = "1.0.104"
 wasm-bindgen-test = "0.3.76"
 regex = "1.13.1"
 toml_edit = "0.25.13"
+detaxine-ui = { version = "0.8.75", path = "src/core" }

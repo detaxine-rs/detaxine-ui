@@ -674,6 +674,7 @@ dependencies = [
  "anyhow",
  "clap",
  "colored",
+ "detaxine-ui",
  "indicatif",
  "inquire",
  "regex",
