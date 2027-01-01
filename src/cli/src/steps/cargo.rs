@@ -2,6 +2,8 @@ use anyhow::{Context, Result};
 use std::fs;
 use toml_edit::DocumentMut;
 
+pub const DETAXINE_UI_VERSION: &str = env!("DETAXINE_UI_VERSION");
+
 pub fn bump_detaxine_ui_version(project: &str, version: &str) -> Result<()> {
     let manifest_path = format!("{}/Cargo.toml", project);
     let contents = fs::read_to_string(&manifest_path).context("could not read Cargo.toml")?;
@@ -27,7 +29,7 @@ name = "{name}"
 version = "0.1.0"
 edition = "2024"
 [dependencies]
-detaxine-ui = "0.8.75"
+detaxine-ui = "{DETAXINE_UI_VERSION}"
 leptos = {{ version = "0.8.20", features = ["csr"] }}
 leptos_meta = "0.8.6"
 "#
@@ -53,7 +55,7 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-detaxine-ui = {{ version = "0.8.75", default-features = false }}
+detaxine-ui = {{ version = "{DETAXINE_UI_VERSION}", default-features = false }}
 leptos = "0.8.20"
 leptos_router = "0.8.14"
 leptos_meta = "0.8.6"

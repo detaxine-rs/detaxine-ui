@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = ["src/core", "src/cli"]
 exclude = ["src/cli/my-app"]
 
