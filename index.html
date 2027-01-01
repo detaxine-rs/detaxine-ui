@@ -5,19 +5,26 @@
     <meta charset="utf-8" />
     
 <script type="module">
-import init, * as bindings from '/detaxine-ui/detaxine-ui-e2199187484b94dd.js';
-const wasm = await init({ module_or_path: '/detaxine-ui/detaxine-ui-e2199187484b94dd_bg.wasm' });
-
+import init, * as bindings from '/detaxine-ui/detaxine-ui-d64755908bbc5ef9.js';
 
 window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/detaxine-ui/detaxine-ui-d842d411da19a13e_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
 
 
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/detaxine-ui/input-1c38b11d73811627.css" integrity="sha384-3/pZ1Ej6/aRY5X380T3kUxdQBEYOyfil8/hHm370SvUzhk2PXjlrqIEK3PwZFnxM"/>
-<link rel="modulepreload" href="/detaxine-ui/detaxine-ui-e2199187484b94dd.js" crossorigin="anonymous" integrity="sha384-k7fM2BSUQlayw3znXF8jxztlHv2sgFJN7DDWOLutW1SUELwNmwk3QgKR0NXhR0mJ"><link rel="preload" href="/detaxine-ui/detaxine-ui-e2199187484b94dd_bg.wasm" crossorigin="anonymous" integrity="sha384-3uTsstoMEhqO/CBLwP6KTsFFyKXQg5kJ86vz0CBCdzK0KLqTM/j11Y4M4zLOjiIq" as="fetch" type="application/wasm"></head>
+    <link rel="stylesheet" href="/detaxine-ui/input-10b8294ede643ede.css" integrity="sha384-xObgzuAJpj2iHn1tM/W0yT8kIj1qaNQJ5UiDVufXSToMyB3WbBl6DZWl3lBA/R7b"/>
+<link rel="modulepreload" href="/detaxine-ui/detaxine-ui-d64755908bbc5ef9.js" crossorigin="anonymous" integrity="sha384-5milewgbGShty5V9zduziJZOXhvCWqhiCiEPFG3UK7LLeTJirsq7msqlEasjML7k"><link rel="preload" href="/detaxine-ui/detaxine-ui-d842d411da19a13e_bg.wasm" crossorigin="anonymous" integrity="sha384-Ay+X3K5mlgX6Pezu6rkiwPIIg7rlxlcIswbtiT4thwl/kv47lRZ8Mv7nmog5cnuU" as="fetch" type="application/wasm"></head>
 
 <body class="overflow-x-hidden font-primary text-body bg-contrast-white dark:bg-navy text-gray dark:text-mid-gray">
     <div id="modal-root"></div>

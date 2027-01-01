@@ -1110,7 +1110,7 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3477, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 3479, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_f2e45b207a2a13ec___convert__closures_____invoke___wasm_bindgen_f2e45b207a2a13ec___JsValue__core_37adf5fa73ae8b92___result__Result_____wasm_bindgen_f2e45b207a2a13ec___JsError___true_);
             return ret;
         },
