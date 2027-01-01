@@ -391,7 +391,7 @@
 //!   consumer's build regardless of scanning boundaries.
 //! - **Reactive by default** — all stateful props accept `Signal`, `RwSignal`, or
 //!   `MaybeProp` so components integrate naturally into any Leptos reactive graph.
-//! - **Accessible** — form components forward `id`, `name`, `required`, `readonly`,
+//! - **Accessible** — form components forward `id`, `name`, `required`, `readonly`, `disabled`,
 //!   and `aria-*` attributes to the underlying HTML elements.
 //! - **Zero opinion on layout** — components expose `style_ext`, `ext_input_styles`,
 //!   `ext_wrapper_styles`, and similar props so consumers can apply any Tailwind
