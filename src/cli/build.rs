@@ -62,15 +62,19 @@ fn read_workspace_dep_version(workspace_toml: &Path) -> Option<String> {
 
 fn read_own_dep_version(cli_manifest: &Path) -> Option<String> {
     let doc: DocumentMut = fs::read_to_string(cli_manifest).ok()?.parse().ok()?;
-    let dep = doc.get("dependencies")?.get("detaxine-ui")?;
 
-    // Concrete version written by `cargo publish` (workspace = true is rewritten).
-    if let Some(v) = dep.get("version").and_then(|v| v.as_str()) {
-        return Some(strip_caret(v));
+    for section in ["dependencies", "dev-dependencies", "build-dependencies"] {
+        let Some(dep) = doc.get(section).and_then(|d| d.get("detaxine-ui")) else {
+            continue;
+        };
+        if let Some(v) = dep.get("version").and_then(|v| v.as_str()) {
+            return Some(strip_caret(v));
+        }
+        if let Some(v) = dep.as_str() {
+            return Some(strip_caret(v));
+        }
     }
-
-    // `detaxine-ui = "0.8.75"` shorthand.
-    dep.as_str().map(strip_caret)
+    None
 }
 
 fn strip_caret(v: &str) -> String {
