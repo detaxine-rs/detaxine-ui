@@ -32,8 +32,8 @@ version = "0.1.0"
 edition = "2024"
 [dependencies]
 detaxine-ui = "{DETAXINE_UI_VERSION}"
-leptos = {{ version = "0.8.20", features = ["csr"] }}
-leptos_meta = "0.8.6"
+leptos = {{ version = "0.8.23", features = ["csr"] }}
+leptos_meta = "0.8.7"
 "#
     );
     fs::write(format!("{}/Cargo.toml", name), contents)?;
@@ -58,14 +58,14 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 detaxine-ui = {{ version = "{DETAXINE_UI_VERSION}", default-features = false }}
-leptos = "0.8.20"
-leptos_router = "0.8.14"
-leptos_meta = "0.8.6"
+leptos = "0.8.23"
+leptos_router = "0.8.17"
+leptos_meta = "0.8.7"
 axum = {{ version = "0.8.9", optional = true }}
 console_error_panic_hook = {{ version = "0.1", optional = true }}
 leptos_axum = {{ version = "0.8.10", optional = true }}
-tokio = {{ version = "1", features = ["rt-multi-thread"], optional = true }}
-wasm-bindgen = {{ version = "0.2.126", optional = true }}
+tokio = {{ version = "1.55.1", features = ["rt-multi-thread"], optional = true }}
+wasm-bindgen = {{ version = "0.2.132", optional = true }}
 
 [features]
 hydrate = [

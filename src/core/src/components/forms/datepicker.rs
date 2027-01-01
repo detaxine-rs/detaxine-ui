@@ -180,27 +180,34 @@ pub fn DatePicker(
         });
     });
 
-    let toggle_calendar = Callback::new(move |_| {
-        set_show_calendar.update(|val| *val = !*val);
+    let close_calendar = Callback::new(move |_: ()| {
         if show_calendar.get_untracked() {
-            z_stack.lock_scroll();
-            let (_, z) = z_stack.acquire_pair(ZONE_NESTED_FLOATING);
-            z_index.set(z);
-            panel_pos.set(PanelPos {
-                top: 0.0,
-                left: 0.0,
-                visible: false,
-            });
-            request_animation_frame(move || measure_and_place.get_value()());
-        } else {
+            set_show_calendar.set(false);
             z_stack.unlock_scroll();
         }
     });
 
+    let toggle_calendar = Callback::new(move |_: ()| {
+        if show_calendar.get_untracked() {
+            close_calendar.run(());
+            return;
+        }
+        if disabled.get_untracked().unwrap_or(false) {
+            return;
+        }
+
+        set_show_calendar.set(true);
+        z_stack.lock_scroll();
+        let (backdrop, panel) = z_stack.acquire_pair(ZONE_NESTED_FLOATING);
+        backdrop_z.set(backdrop);
+        z_index.set(panel);
+        panel_pos.set(PanelPos::default());
+        request_animation_frame(move || measure_and_place.get_value()());
+    });
+
     let select_date = Callback::new(move |date: DateTime<Local>| {
         set_selected_date.set(Some(date));
-        set_show_calendar.set(false);
-        z_stack.unlock_scroll();
+        close_calendar.run(());
 
         let date_str = date.to_rfc3339();
         if let Some(el) = input_node_ref.get() as Option<HtmlInputElement> {
@@ -252,7 +259,7 @@ pub fn DatePicker(
                     readonly=true
                     required=required
                     label=label
-                    on:click=move |ev: ev::MouseEvent| toggle_calendar.run(ev)
+                    on:click=move |_| toggle_calendar.run(())
                     initial_value=selected_date_display_value
                     field_type=InputFieldType::Text
                     id_attr=format!("{id_attr}-display")
@@ -275,7 +282,7 @@ pub fn DatePicker(
                             style=move || format!("z-index: {};", backdrop_z.get())
                             aria-hidden="true"
                             on:mousedown=|e: ev::MouseEvent| e.prevent_default()
-                            on:click=move |_| set_show_calendar.set(false)
+                            on:click=move |_| close_calendar.run(())
                         />
                         <div
                             node_ref=panel_ref

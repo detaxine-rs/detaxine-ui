@@ -10,7 +10,7 @@ use crate::icondata::{
 use crate::stacks::helper::overlay_root;
 use crate::stacks::z_stack::{ZONE_TOAST, expect_z_stack};
 
-// ===== Public types =====
+// Public types
 
 pub type ToastId = usize;
 
@@ -51,7 +51,7 @@ impl Default for ToastOptions {
     }
 }
 
-// ===== Internal =====
+// Internal
 
 static TOAST_ID_COUNTER: AtomicUsize = AtomicUsize::new(0);
 
@@ -77,7 +77,7 @@ struct ToastEntry {
     interval_handle: StoredValue<Option<IntervalHandle>>,
 }
 
-// ===== Context =====
+// Context
 
 #[derive(Clone, Copy)]
 pub struct ToasterContext {
@@ -196,7 +196,7 @@ pub fn use_toaster() -> ToasterContext {
     use_context::<ToasterContext>().expect("ToasterProvider not found in context")
 }
 
-// ===== Components =====
+// Components
 
 /// Wrap your app (or the part of it that needs toasts) with this provider.
 #[component]
@@ -370,7 +370,7 @@ fn ToastItemView(toast: ToastEntry) -> impl IntoView {
     }
 }
 
-// ===== Convenience API =====
+// Convenience API
 
 pub fn toast(message: impl Into<String>) -> ToastId {
     use_toaster().push(message, ToastOptions::default())
@@ -416,7 +416,7 @@ pub fn toast_error(message: impl Into<String>) -> ToastId {
     )
 }
 
-// ===== Tests =====
+// Tests
 
 #[cfg(test)]
 mod tests {
