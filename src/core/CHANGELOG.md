@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.79](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.78...v0.8.79) - 2027-01-01
+
+### Fixed
+
+- add missing inline styles
+
 ## [0.8.77](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.76...v0.8.77) - 2027-01-01
 
 ### Added
