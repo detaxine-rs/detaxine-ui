@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.80](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.79...v0.8.80) - 2027-01-01
+
+### Fixed
+
+- improve calendar UX
+
+### Other
+
+- Merge branch 'dev' of github.com:elonaire/detaxine-ui into dev
+
 ## [0.8.79](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.78...v0.8.79) - 2027-01-01
 
 ### Fixed

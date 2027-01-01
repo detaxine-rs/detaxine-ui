@@ -519,7 +519,7 @@ fn Calendar(
                                     }
                                 })
                                 class=MaybeProp::derive(move || {
-                                    let base = "flex text-xs items-center justify-center border-none rounded m-1";
+                                    let base = "flex text-xs items-center justify-center border-none rounded m-1 font-normal";
 
                                     let variant = if is_blank {
                                         ""
