@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.77](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.76...v0.8.77) - 2027-01-01
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [0.8.76](https://github.com/detaxine-rs/detaxine-ui/compare/v0.8.75...v0.8.76) - 2027-01-01
 
 ### Added
